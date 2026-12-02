@@ -41,6 +41,8 @@ define gui.hover_color = '#c1e0ff'
 ## button is selected if it is the current screen or preference value.
 define gui.selected_color = '#ffffff'
 
+define gui.show_name = False
+
 ## The color used for a text button when it cannot be selected.
 define gui.insensitive_color = '#8888887f'
 
