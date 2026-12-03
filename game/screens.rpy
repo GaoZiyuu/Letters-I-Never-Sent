@@ -99,6 +99,7 @@ screen say(who, what):
 
     window:
         id "window"
+        background Transform("gui/textbox.png", xysize=(1920, 300))
 
         if who is not None:
 
@@ -363,9 +364,15 @@ screen main_menu():
 
     ## The use statement includes another screen inside this one. The actual
     ## contents of the main menu are in the navigation screen.
-    use navigation
+    use custom_main_navigation
+    
+    add "gui/menu_logo.png":
+        xalign 0.88
+        yalign 0.08
+        xsize 700
+        fit "contain"
 
-    if gui.show_name:
+"""     if gui.show_name:
 
         vbox:
             style "main_menu_vbox"
@@ -374,7 +381,7 @@ screen main_menu():
                 style "main_menu_title"
 
             text "[config.version]":
-                style "main_menu_version"
+                style "main_menu_version" """
 
 
 style main_menu_frame is empty
@@ -500,10 +507,11 @@ style return_button is navigation_button
 style return_button_text is navigation_button_text
 
 style game_menu_outer_frame:
-    bottom_padding 30
-    top_padding 120
-
-    background "gui/overlay/game_menu.png"
+    bottom_padding 45
+    top_padding 180
+    xfill True
+    yfill True
+    background Solid("#F6E8D8CC")
 
 style game_menu_navigation_frame:
     xsize 280
@@ -1619,3 +1627,29 @@ style slider_vbox:
 style slider_slider:
     variant "small"
     xsize 600
+
+
+screen custom_main_navigation():
+
+    vbox:
+        xalign 0.85
+        yalign 0.68
+        spacing 15
+
+        textbutton _("Start") action Start() style "custom_menu_button"
+        textbutton _("Load") action ShowMenu("load") style "custom_menu_button"
+        textbutton _("Preferences") action ShowMenu("preferences") style "custom_menu_button"
+        textbutton _("Quit") action Quit(confirm=True) style "custom_menu_button"
+
+style custom_menu_button is button:
+    xsize 600
+    ysize 120
+    idle_background Transform("gui/menu_idle.png", xysize=(600, 120))
+    hover_background Transform("gui/menu_hover.png", xysize=(600, 120))
+
+style custom_menu_button_text is button_text:
+    size 42
+    color "#694637"
+    hover_color "#694637"
+    xalign 0.5
+    yalign 0.5
