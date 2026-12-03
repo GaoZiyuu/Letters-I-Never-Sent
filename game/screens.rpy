@@ -99,14 +99,16 @@ screen say(who, what):
 
     window:
         id "window"
-        background Transform("gui/textbox.png", xysize=(1920, 300))
 
         if who is not None:
 
             window:
                 id "namebox"
                 style "namebox"
-                text who id "who"
+                text who id "who":
+                    xalign 0.5
+                    yalign 0.5
+                    xoffset 25
 
         text what id "what"
 
@@ -136,8 +138,7 @@ style window:
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
-
+    background Transform("gui/textbox.png", xysize=(1920, 300))
 style namebox:
     xpos gui.name_xpos
     xanchor gui.name_xalign
@@ -219,16 +220,22 @@ style choice_button_text is button_text
 
 style choice_vbox:
     xalign 0.5
-    ypos 270
-    yanchor 0.5
+    yalign 0.40
+    spacing 18
 
-    spacing gui.choice_spacing
+style choice_button:
+    xsize 900
+    ysize 112
+    idle_background Transform("gui/button/choice_idle_background.png", xysize=(900, 112))
+    hover_background Transform("gui/button/choice_hover_background.png", xysize=(900, 112))
 
-style choice_button is default:
-    properties gui.button_properties("choice_button")
-
-style choice_button_text is default:
-    properties gui.text_properties("choice_button")
+style choice_button_text:
+    size 34
+    color "#6b4d3c"
+    hover_color "#6b4d3c"
+    xalign 0.5
+    yalign 0.5
+    text_align 0.5
 
 
 ## Quick Menu screen ###########################################################
@@ -1653,3 +1660,6 @@ style custom_menu_button_text is button_text:
     hover_color "#694637"
     xalign 0.5
     yalign 0.5
+
+style centered_window:
+    background None
